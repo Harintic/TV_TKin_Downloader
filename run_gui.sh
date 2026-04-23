@@ -1,2 +1,10 @@
 #!/usr/bin/env bash
-"/home/hari/Projects/Data downloader/.venv/bin/python" "/home/hari/Projects/Data downloader/gui.py"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [ -x "$SCRIPT_DIR/.venv/bin/python" ]; then
+  "$SCRIPT_DIR/.venv/bin/python" "$SCRIPT_DIR/gui.py"
+else
+  python3 "$SCRIPT_DIR/gui.py"
+fi
